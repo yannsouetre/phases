@@ -6,7 +6,7 @@ Written by Claude on 6 December 2026, before any code, as step 1 of the order of
 
 ## Verdict
 
-The brief as written is mostly covered, piece by piece, and three of its five measures would not be distinctive. One narrow question is left open as far as this search found: **does learned coupling between the oscillators of a recurrent bank do anything on text that the same bank without coupling does not?** Odds of a result that stands out: low. Recommendation: adjust the question to that one, capped at a toy task plus one Colab session; stopping is a defensible choice.
+The brief as written is mostly covered, piece by piece, and three of its five measures would not be distinctive. One narrow question is left open as far as this search found: **does learned coupling between the oscillators of a recurrent bank do anything on text that the same bank without coupling does not?** Odds of a result that stands out: low, and lower still after reading the nearest preprint in full (see "A coupled oscillator bank as a language model"). Recommendation: adjust the question to that one, capped at a toy task plus one Colab session; stopping is a defensible choice. **Decision: adjust (6 December 2026).** The specification is in `SPEC.md`.
 
 ## What exists
 
@@ -20,7 +20,16 @@ The uncoupled version of the phase plasma already exists at scale. Mamba-3 gives
 
 ### A coupled oscillator bank as a language model
 
-The nearest neighbour is a standalone model with almost the brief's equation: Oscillator Language Models keep a state on the N-torus with a learned low-rank coupling, frequency offsets, a token-injection map and a linear readout, and report reliable storage over long lags ([Kayyam 2026, SSRN 7431978](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7431978)) (not read in full: the page could not be fetched; single-author preprint; no transformer attached as far as the abstract says). Whether it compares coupled against uncoupled on text is unknown until the paper is read.
+The nearest neighbour is a standalone model with the brief's equation, and on text its coupling does not need to be learned. Oscillator Language Models keep a state on the N-torus with a low-rank coupling, a fixed logarithmic frequency ladder with learned offsets, token injection and a linear readout on cosines and sines, with no transformer ([Kayyam 2026, SSRN 7431978](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7431978); single-author preprint, read in full from its PDF). What it reports:
+
+- **Learned coupling equals random frozen coupling on language.** On Tiny Shakespeare, dynamics frozen at initialisation give 2.885 bits per character, dynamics learned slowly 2.880, dynamics learned at the global rate 3.159 (worse, with gradient spikes). The author calls the model a structured phase reservoir. On a copy task the opposite holds: learned coupling is needed (99.7% recall at lag 20 with 1,024 oscillators).
+- **No locking.** The order parameter stays at 0.03 to 0.06 throughout training; the anti-synchronisation penalty is never active.
+- **Additive input is forgotten.** One-shot phase kicks and frequency modulation both leave the copy task at chance (12.4%); only a state-dependent forcing through driver oscillators works (85.7%).
+- **Counting is the weak point.** Counting a marker modulo 5 reaches 65.2% (chance 20%), unsolved, where copying is solved.
+- **Well behind ordinary models.** enwik8: 2.92 to 2.98 bits per byte against 1.987 for a GRU and 2.174 for a two-layer transformer of comparable size, under a short protocol (windows of 128, 20,000 steps); training about 40 times slower than a GRU.
+- Coupling rank (4 against 64) and topology (local ring against global) make no difference on the copy task.
+
+What it does not contain: a run without coupling, a transformer, a fixed-clock control, a GRU of matched state as a control of what the state holds, or any measure of locking against the kind of text. So the adjusted question is not answered there, but every related number points to the null: on text, the coupling is not what does the work.
 
 ### Oscillatory recurrent networks
 
@@ -52,4 +61,4 @@ Nothing found on any of these four:
 
 ## Coverage
 
-Searched: the web and arXiv, no citation index, so recent work citing these papers may be missing. The Oscillator Language Models preprint could not be opened. Numbers come from automatic accounts of the papers' text, not from the PDFs.
+Searched: the web and arXiv, no citation index, so recent work citing these papers may be missing. Numbers come from automatic accounts of the papers' text, not from the PDFs, except for the Oscillator Language Models preprint, read from its PDF.
