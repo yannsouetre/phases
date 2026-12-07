@@ -1,0 +1,100 @@
+{
+ "task": "gcount",
+ "variant": "phase",
+ "name": "",
+ "seed": 1,
+ "params": 143880,
+ "steps": 1500,
+ "train_T": [
+  128
+ ],
+ "seconds": 265,
+ "device": "cpu",
+ "chance": 0.2,
+ "best_during_training": {
+  "val_loss": 1.4204,
+  "step": 1500
+ },
+ "skipped_steps": 0,
+ "grad_norm_max": 7030.845,
+ "args": {
+  "task": "gcount",
+  "variant": "phase",
+  "name": "",
+  "steps": 1500,
+  "bsz": 32,
+  "T": [
+   128
+  ],
+  "eval_T": [
+   128
+  ],
+  "lr": 0.001,
+  "slow": 0.1,
+  "clip": 0.5,
+  "warmup": 100,
+  "seed": 1,
+  "tbptt": 0,
+  "d_model": 64,
+  "n_head": 4,
+  "n_low": 1,
+  "n_high": 1,
+  "block": 4,
+  "window": 2,
+  "n_osc": 0,
+  "n_groups": 8,
+  "n_drivers": 8,
+  "j_scale": 0.0,
+  "log_every": 100,
+  "out": "runs/toy",
+  "save": false,
+  "device": "auto"
+ },
+ "config": {
+  "vocab_size": 16,
+  "d_model": 64,
+  "n_head": 4,
+  "n_low": 1,
+  "n_high": 1,
+  "block": 4,
+  "window": 2,
+  "use_memory": true,
+  "core": "phase",
+  "n_osc": 0,
+  "n_groups": 8,
+  "n_drivers": 8,
+  "coupling": "learned",
+  "own_motion": true,
+  "kick": true,
+  "forcing": true,
+  "j_scale": 0.0,
+  "period_min": 2.0,
+  "period_max": 1000.0
+ },
+ "eval": {
+  "128": {
+   "acc": 0.3279,
+   "loss": 1.4185,
+   "acc_quarters": [
+    0.6386,
+    0.3255,
+    0.2217,
+    0.1849
+   ],
+   "loss_quarters": [
+    0.8802,
+    1.4765,
+    1.5953,
+    1.6196
+   ],
+   "scored": 23366,
+   "bank": {
+    "order": 0.1096,
+    "order_group": 0.3169,
+    "eff_dim": 38.61,
+    "j_norm": 0.2977,
+    "d_omega_rms": 0.002
+   }
+  }
+ }
+}
