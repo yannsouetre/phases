@@ -61,6 +61,8 @@ Two toy tasks. In both, a sequence is random filler with a few events, and the m
 
 One dot per seed (three per row), the tick is the median. Models of 135,000 to 200,000 parameters, 1,500 training steps, accuracy on 512 fresh sequences. Mean of three seeds below, range in brackets; chance is 20%.
 
+<div align="center">
+
 | Memory | T1, counting | T2, gated counting |
 |---|---|---|
 | Phases, coupled | 99.8 (99.7 to 100.0) | 32.5 (29.8 to 35.0) |
@@ -72,6 +74,8 @@ One dot per seed (three per row), the tick is the median. Models of 135,000 to 2
 | GRU of the same readable size | 100.0 | 100.0 |
 | Fixed clocks | 51.6 (51.6 to 51.8) | 26.1 (24.4 to 27.3) |
 | No memory | 22.2 | 26.8 |
+
+</div>
 
 - **The gate fails for both forms.** On T2 the gap between coupled and uncoupled is +0.4 point for phases, with seeds interleaved, and +2.4 points with amplitudes, where 15 were required.
 - **It is not a broken bank.** The same code counts at 99 to 100% on T1, and the GRU shows that T2 can be learned in this setting.
