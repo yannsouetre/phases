@@ -2,13 +2,14 @@
 
 Copyright (c) 2026 Yann Souetre. CC BY 4.0 when the repository becomes public.
 
-## Where we are (7 December 2026, end of the second session)
+## Where we are (7 December 2026): closed
 
 1. Literature review: **done**, see [`LITERATURE.md`](LITERATURE.md).
 2. Specification: **written**, see [`SPEC.md`](SPEC.md); implementation notes added in its section 9 before the first run.
 3. Code: **done.** Tore's harness copied, the bank (forms A and B) and its controls, toy tasks T1 and T2, smoke tests, the toy suite.
 4. Toy stage: **run, 54 runs. The toy gate failed for both forms**, see [`RESULTS.md`](RESULTS.md). On T2 the mean gap between coupled and uncoupled is +0.4 point for phases and +2.4 points with amplitudes; 15 were required. A GRU is at 100%.
 5. Colab: **none, by the stop rule** (SPEC, sections 5 and 7). Nothing was prepared for it.
+6. The stop is confirmed and the repository is made public (7 December, evening). **The project is closed.**
 
 ## Decisions (6 December 2026)
 
@@ -27,7 +28,10 @@ Verdict: **the rule written beforehand says stop, and Claude recommends applying
 
 Together with Tore, the two projects say the same thing from two sides: a persistent state attached to a small GPT works, and each physics-flavoured form of it tried so far is matched or beaten by a GRU of the same size.
 
-## Decisions pending
+## Decisions of 7 December 2026, evening: the project is closed
 
-- Confirm the stop (default, by the specification), or ask for one dated amendment. The only one Claude would consider defensible: T2 again with the coupling learning at the normal rate, in the sandbox, about one hour, same gate.
-- If stopped: whether the repository becomes public as a short null result, as Tore did.
+- **Stop.** The stop rule is applied as written; no amendment, no further run.
+- **The repository becomes public**, as a record of the attempt.
+- An explanatory README in the format of Tore's: done (`README.md`, with `assets/architecture.svg` from `tools/make_diagram.py` and `assets/results.svg` from `tools/make_figure.py`).
+
+Nothing is pending.

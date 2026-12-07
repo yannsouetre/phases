@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Yann Souetre.
+cff-version: 1.2.0
+message: "If you use or build on this work, please cite it as below."
+title: "Phases: a bank of coupled oscillators as the memory of a GPT (a null result)"
+type: software
+authors:
+  - family-names: Souetre
+    given-names: Yann
+repository-code: "https://github.com/yannsouetre/phases"
+license: MIT
+date-released: 2026-12-07
+keywords:
+  - transformer
+  - recurrence
+  - coupled oscillators
+  - Kuramoto model
+  - negative result

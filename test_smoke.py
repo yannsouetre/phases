@@ -1,4 +1,4 @@
-"""Smoke tests: shapes, causality, gradient, controls, toy tasks. Run: python test_smoke.py (about a minute on CPU)
+"""Smoke tests: shapes, causality, gradient, controls, toy tasks. Run: python test_smoke.py (about ten seconds on CPU)
 
 Copyright (c) 2026 Yann Souetre. MIT License.
 """
